@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-inventory-table
+      author: entropywhisperer
+      labels: prod
+      changes:
+        - createTable:
+            tableName: inventories
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: inventory_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: sku_code
+                  type: VARCHAR(255)
+                  constraints:
+                      nullable: false
+              - column:
+                  name: quantity
+                  type: INT
+                  constraints:
+                      nullable: false
