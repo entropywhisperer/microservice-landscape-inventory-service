@@ -1,0 +1,24 @@
+spring:
+  jpa:
+    show-sql: true
+  mvc:
+    apiversion:
+      default: 1.0.0
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /openapi/v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /openapi/swagger-ui.html
+
+openapi:
+  common:
+    title: Inventory Service API
+    description: API documentation for the Inventory Service
+    version: 1.0.0
+    contact:
+      name: Support team
+      email: support@datachemistry.io
+    license: MIT

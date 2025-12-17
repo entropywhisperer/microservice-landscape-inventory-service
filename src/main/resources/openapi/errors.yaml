@@ -1,0 +1,51 @@
+openapi: 3.1.0
+info:
+  title: Global Error Schemas
+  version: 1.0.0
+
+components:
+  schemas:
+    ResourceNotFound:
+      type: object
+      properties:
+        type: { type: string, example: "about:blank" }
+        title: { type: string, example: "Resource not found" }
+        status: { type: integer, example: 404 }
+        detail: { type: string, example: "SKU not found with id: IPHONE" }
+        resourceType: { type: string, example: "inventory SKU" }
+        resourceId: { type: string, example: "IPHONE" }
+        instance: { type: string, example: "/inventory/IPHONE" }
+        timestamp: { type: string, format: date-time, example: "2025-10-27T10:00:00Z" }
+
+    ConstraintViolation:
+      type: object
+      properties:
+        type: { type: string, example: "about:blank" }
+        title: { type: string, example: "Constraint Violation" }
+        status: { type: integer, example: 400 }
+        detail: { type: string, example: "Request validation failed" }
+        instance: { type: string, example: "/inventory/IPHONE" }
+        violations:
+          type: array
+          items: { type: string }
+          example:
+            - "Inventory quantity must be positive"
+        timestamp:
+          type: string
+          format: date-time
+          example: "2025-10-27T10:00:00Z"
+
+  responses:
+    ResourceNotFoundResponse:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ResourceNotFound"
+
+    ConstraintViolationResponse:
+      description: Request validation failed
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ConstraintViolation"

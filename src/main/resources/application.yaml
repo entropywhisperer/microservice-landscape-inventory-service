@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: Inventory Service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/inventory_service
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  mvc:
+    apiversion:
+      use:
+        header: API-Version
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
