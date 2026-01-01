@@ -2,9 +2,9 @@ spring:
   application:
     name: Inventory Service
   datasource:
-    url: jdbc:postgresql://localhost:5432/inventory_service
-    username: postgres
-    password: postgres
+    url: ${DATASOURCE_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: none
@@ -14,11 +14,20 @@ spring:
       use:
         header: API-Version
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, prometheus, info, metrics
+
 server:
-  port: 8080
+  port: 8082
 
 springdoc:
   api-docs:
     enabled: false
   swagger-ui:
     enabled: false
+
+loki:
+  uri: ${LOKI_URI}

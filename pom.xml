@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>io.datachemistry</groupId>
 	<artifactId>inventory-service</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.1</version>
 	<name>Inventory Service</name>
 	<description>Inventory Service of Microservices landscape</description>
 
@@ -19,6 +19,7 @@
 		<maven.compiler.release>21</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<springdoc.version>3.0.0</springdoc.version>
+		<loki-logback.version>2.0.2</loki-logback.version>
 		<mapstruct.version>1.6.3</mapstruct.version>
 		<uuid-generator.version>5.2.0</uuid-generator.version>
 		<spotless.version>3.1.0</spotless.version>
@@ -60,6 +61,16 @@
 			<groupId>com.fasterxml.uuid</groupId>
 			<artifactId>java-uuid-generator</artifactId>
 			<version>${uuid-generator.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.github.loki4j</groupId>
+			<artifactId>loki-logback-appender</artifactId>
+			<version>${loki-logback.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>io.micrometer</groupId>
+			<artifactId>micrometer-registry-prometheus</artifactId>
+			<scope>runtime</scope>
 		</dependency>
 
 		<dependency>
