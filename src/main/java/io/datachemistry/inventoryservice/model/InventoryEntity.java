@@ -25,7 +25,7 @@ public class InventoryEntity {
   private Long id;
 
   private UUID inventoryId = Generators.timeBasedEpochGenerator().generate();
-  ;
+
   private String skuCode;
   private Integer quantity;
 
