@@ -1,8 +1,6 @@
+debug: true
+
 spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5432/inventory_service
-    username: postgres
-    password: postgres
   jpa:
     show-sql: true
   mvc:
