@@ -2,9 +2,6 @@
 
 A Spring Boot-based microservice responsible for inventory management in a distributed e-commerce system. This service handles stock availability checks based on product SKU codes and requested quantities.
 
-## Architecture Context
-This service is part of a project demonstrating scalable microservice architecture patterns, clean code practices, and domain-driven design principles.
-
 ## Features
 - **Inventory Management:** Check stock availability for products
 - **Observability:** Comprehensive logging and metrics
