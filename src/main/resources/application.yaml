@@ -26,6 +26,19 @@ management:
           include:
             - db
             - ping
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: ${TEMPO_URI}
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+  otlp:
+    metrics:
+      export:
+        enabled: false
 
 server:
   port: 8082

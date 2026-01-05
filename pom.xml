@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>io.datachemistry</groupId>
 	<artifactId>inventory-service</artifactId>
-	<version>1.0.1</version>
+	<version>1.0.2</version>
 	<name>Inventory Service</name>
 	<description>Inventory Service of Microservices landscape</description>
 
@@ -56,6 +56,10 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-liquibase</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-opentelemetry</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>com.fasterxml.uuid</groupId>
